@@ -1,0 +1,40 @@
+﻿@model Ecomm_Project_0517.Models.CoverType
+
+@{
+    var title = Model.Id != 0 ? "Edit Cover Type" : "New Cover Type";
+    var saveUpdate = Model.Id != 0 ? "Update" : "Save";
+}
+
+<form method="post">
+    @if (Model.Id != 0)
+    {
+        <input type="hidden" asp-for="Id" />
+    }
+    <div class="col-10 border-bottom">
+        <h2 class="text-center">@title</h2>
+    </div>
+    <div class="row">
+        <div class="form-group row p-2 m-2">
+            <div class="col-4">
+                <label asp-for="Name" class="control-label"></label>
+            </div>
+            <div class="col-8">
+                <input asp-for="Name" class="form-control" />
+            </div>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="form-group row p-2 m-2">
+            <div class="col-4 offset-4">
+                <button type="submit" class="btn btn-info form-control">@saveUpdate</button>
+            </div>
+            <div class="col-4">
+                <a action="Index" class="btn btn-success form-control">Back To List</a>
+            </div>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
